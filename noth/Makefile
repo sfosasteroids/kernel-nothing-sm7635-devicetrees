@@ -5,6 +5,11 @@ NOTH_VOLCANO_BOARDS += \
 	asteroids-pro-overlay.dtbo
 
 # Board overlays with their QRD techpack overlays merged in (dtbo partition)
+# They include the audio and camera techpack headers. Set the paths here: the
+# kernel's own dtbs pass reaches this directory through the vendor symlink
+# without the top-level Makefile's additions in its environment.
+DTC_INCLUDE += $(srctree)/../sm7635-modules/qcom/opensource/camera-kernel
+DTC_INCLUDE += $(srctree)/../sm7635-modules/qcom/opensource/audio-kernel/include
 NOTH_VOLCANO_BOARDS += \
 	asteroids-ubports-overlay.dtbo \
 	asteroids-pro-ubports-overlay.dtbo

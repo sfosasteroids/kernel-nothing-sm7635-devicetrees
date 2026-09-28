@@ -1,0 +1,31 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * Nothing Phone (3a) Pro board overlay with the Volcano QRD techpack overlays merged
+ * in, for the dtbo partition. LineageOS builds the same merge with
+ * merge_dtbs.py/fdtoverlaymerge (match on msm-id, board-id and oem-id); this
+ * does it at source level, in the order that script applies them: the board
+ * overlay first, then the techpack overlays that reference its labels.
+ */
+
+#include <dt-bindings/clock/qcom,gcc-volcano.h>
+#include <dt-bindings/clock/qcom,camcc-volcano.h>
+#include <dt-bindings/interconnect/qcom,volcano.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "../qcom/volcano-qrd.dtsi"
+#include "asteroids-common.dtsi"
+#include "../qcom/audio/volcano-audio-qrd.dtsi"
+#include "../qcom/bt/volcano-bt.dtsi"
+#include "../qcom/camera/arcanine-pro-camera-sensor.dtsi"
+#include "../qcom/display/display/volcano-sde-display-qrd.dtsi"
+#include "../qcom/wlan/volcano-qca6750.dtsi"
+
+/ {
+	model = "Nothing Phone (3a) Pro";
+	qcom,msm-id = <636 0x10000>;
+	qcom,board-id = <11 0>;
+	qcom,oem-id = <2>;
+};

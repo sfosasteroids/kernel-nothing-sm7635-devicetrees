@@ -21,7 +21,9 @@ asteroids-ubports-dtbs := \
 	qcom/camera/volcano-camera.dtbo \
 	qcom/audio/volcano-audio.dtbo
 
-dtb-y += asteroids-ubports.dtb
+# sailfish: Lineage merge_dtbs.py builds the merged dtb itself and hangs
+# in fdtoverlay when given this ready-made composite.
+# dtb-y += asteroids-ubports.dtb
 
 # The same blobs are emitted by the subdirectory descents. Never let this
 # directory's DTC rules run concurrently with them.
